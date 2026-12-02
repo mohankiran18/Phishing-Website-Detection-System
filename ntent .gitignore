@@ -1,0 +1,75 @@
+[1mdiff --git a/.gitignore b/.gitignore[m
+[1mindex 8fa5b33..472340a 100644[m
+[1m--- a/.gitignore[m
+[1m+++ b/.gitignore[m
+[36m@@ -1 +1,68 @@[m
+[31m-env[m
+\ No newline at end of file[m
+[32m+[m[32menv[m
+[32m+[m[32m__pycache__/[m
+[32m+[m[32mdata/splits/[m
+[32m+[m
+[32m+[m[32m# Generated Phase 5 embeddings and predictions[m
+[32m+[m[32mresults/transformer_cache/[m
+[32m+[m[32mresults/*_predictions.csv[m
+[32m+[m[32mresults/*.joblib[m
+[32m+[m[32mresults/transformer_head.npz[m
+[32m+[m[32mmodels/transformer/[m
+[32m+[m
+[32m+[m[32m# Phase 6 local app data and frontend build outputs[m
+[32m+[m[32m.env[m
+[32m+[m[32m.env.*[m
+[32m+[m[32m!.env.example[m
+[32m+[m[32mbackend/data/*.db[m
+[32m+[m[32mbackend/data/*.db-*[m
+[32m+[m[32mbackend/data/reports/[m
+[32m+[m[32m*.pdf[m
+[32m+[m[32mfrontend/node_modules/[m
+[32m+[m[32mfrontend/dist/[m
+[32m+[m[32mnpm-debug.log*[m
+[32m+[m
+[32m+[m
+[32m+[m[32m# Environment variables and secrets[m
+[32m+[m[32m.env[m
+[32m+[m[32m.env.*[m
+[32m+[m[32m!.env.example[m
+[32m+[m
+[32m+[m[32m# Python[m
+[32m+[m[32m__pycache__/[m
+[32m+[m[32m*.py[cod][m
+[32m+[m[32m*.pyo[m
+[32m+[m[32m.pytest_cache/[m
+[32m+[m[32m.venv/[m
+[32m+[m[32mvenv/[m
+[32m+[m[32menv/[m
+[32m+[m
+[32m+[m[32m# Jupyter[m
+[32m+[m[32m.ipynb_checkpoints/[m
+[32m+[m
+[32m+[m[32m# Node[m
+[32m+[m[32mnode_modules/[m
+[32m+[m[32mfrontend/node_modules/[m
+[32m+[m[32mfrontend/dist/[m
+[32m+[m[32mfrontend/build/[m
+[32m+[m
+[32m+[m[32m# Logs and temporary files[m
+[32m+[m[32m*.log[m
+[32m+[m[32mlogs/[m
+[32m+[m[32mtemp/[m
+[32m+[m[32mtmp/[m
+[32m+[m
+[32m+[m[32m# Model caches and downloaded weights[m
+[32m+[m[32m.cache/[m
+[32m+[m[32m**/.cache/[m
+[32m+[m[32m*.safetensors[m
+[32m+[m[32m*.pt[m
+[32m+[m[32m*.pth[m
+[32m+[m[32m*.bin[m
+[32m+[m
+[32m+[m[32m# IDE[m
+[32m+[m[32m.vscode/[m
+[32m+[m[32m.idea/[m
+[32m+[m
+[32m+[m[32m# OS[m
+[32m+[m[32m.DS_Store[m
+[32m+[m[32mThumbs.db[m

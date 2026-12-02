@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing warning</title>
+  <link rel="stylesheet" href="warning.css">
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="badge">Navigation warning</div>
+    <h1>Potential phishing URL detected</h1>
+    <p class="lead">The local research model classified this destination as phishing. It did not open or fetch the URL for analysis.</p>
+    <section class="details" aria-label="Detection details">
+      <span class="label">Destination</span><code id="target-url"></code>
+      <div class="scores"><div><span class="label">Heuristic risk</span><strong id="risk-score"></strong></div><div><span class="label">Risk band</span><strong id="risk-level"></strong></div></div>
+      <p class="note">The risk score is a separate feature heuristic, not a probability. The model uses an uncalibrated SVM decision score. Individual URL characteristics do not prove intent.</p>
+    </section>
+    <div class="actions">
+      <button id="back" class="primary">Go back to safety</button>
+      <button id="continue" class="secondary">Continue once anyway</button>
+    </div>
+    <p class="fine">Research prototype. The browser may begin navigating before the local API response arrives; this is not a complete commercial security interstitial.</p>
+  </main>
+  <script type="module" src="warning.js"></script>
+</body>
+</html>

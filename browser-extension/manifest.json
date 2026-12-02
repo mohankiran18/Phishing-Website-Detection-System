@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Phishing Detection Research Prototype",
+  "version": "1.0.0",
+  "description": "Checks top-level navigation URLs against the local Phase 5 research model.",
+  "permissions": ["webNavigation", "storage", "tabs"],
+  "host_permissions": ["http://127.0.0.1:8000/*", "http://localhost:8000/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Local phishing URL checker" }
+}

@@ -1,0 +1,481 @@
+{
+  "protocol_version": "url-feature-comparison-v1",
+  "seed": 42,
+  "source_sha256": "b1a7c26b354632c80817e10af154c4e5007f9480fb43a8ac2730491500fa2780",
+  "split_protocol_version": "url-dedup-v1",
+  "split_seed": 42,
+  "test_fraction": 0.2,
+  "split_manifest_sha256": "934f5af18af2334a1ad9c21167cdd98b6dcf01bbc53090bccaa08819d68c8108",
+  "train_csv_sha256": "05499b2fce4cd14daed487303bd3cd7fbfd1939d330b17ca3004c9b65cf499d0",
+  "test_csv_sha256": "371417c0ea06b0af930fcd8f46eec6efc73445711f27c684c276bcbe5ec4c142",
+  "train_row_ids_sha256": "bdc60a5ba632cbee3c9e5bab823136955c8c7d86fd7ea5fb45a494147fd257e8",
+  "test_row_ids_sha256": "fd62e83f4266edc40d1e4959af629b0cfce4f5619ae80d85e975d8fa77e4679b",
+  "train_rows": 404982,
+  "test_rows": 101246,
+  "positive_class": "bad (phishing)",
+  "negative_class": "good (legitimate)",
+  "feature_names": [
+    "url_length",
+    "hostname_length",
+    "path_length",
+    "query_length",
+    "dot_count",
+    "hyphen_count",
+    "digit_count",
+    "special_character_count",
+    "subdomain_count_approx",
+    "is_https",
+    "host_is_ip_literal",
+    "has_at_symbol",
+    "query_parameter_count",
+    "is_known_shortener",
+    "suspicious_pattern_count",
+    "character_entropy"
+  ],
+  "feature_calculation": "src.url_features.extract_url_features",
+  "feature_union_scaler_fit": "training URLs only",
+  "char_vectorizer_fit": "training URLs only",
+  "char_vectorizer_parameters": {
+    "analyzer": "char",
+    "binary": false,
+    "decode_error": "strict",
+    "dtype": "<class 'numpy.float32'>",
+    "encoding": "utf-8",
+    "input": "content",
+    "lowercase": true,
+    "max_df": 1.0,
+    "max_features": 50000,
+    "min_df": 2,
+    "ngram_range": [
+      3,
+      5
+    ],
+    "norm": "l2",
+    "preprocessor": null,
+    "smooth_idf": true,
+    "stop_words": null,
+    "strip_accents": null,
+    "sublinear_tf": true,
+    "token_pattern": "(?u)\\b\\w\\w+\\b",
+    "tokenizer": null,
+    "use_idf": true,
+    "vocabulary": null
+  },
+  "linear_svm_parameters": {
+    "C": 1.0,
+    "class_weight": null,
+    "dual": "auto",
+    "fit_intercept": true,
+    "intercept_scaling": 1,
+    "loss": "squared_hinge",
+    "max_iter": 2000,
+    "multi_class": "ovr",
+    "penalty": "l2",
+    "random_state": 42,
+    "tol": 0.001,
+    "verbose": 0
+  },
+  "models": {
+    "char_tfidf_linear_svm": {
+      "parameters": {
+        "memory": null,
+        "steps": [
+          [
+            "features",
+            "TfidfVectorizer(analyzer='char', dtype=<class 'numpy.float32'>,\n                max_features=50000, min_df=2, ngram_range=(3, 5),\n                sublinear_tf=True)"
+          ],
+          [
+            "classifier",
+            "LinearSVC(max_iter=2000, random_state=42, tol=0.001)"
+          ]
+        ],
+        "transform_input": null,
+        "verbose": false,
+        "features": "TfidfVectorizer(analyzer='char', dtype=<class 'numpy.float32'>,\n                max_features=50000, min_df=2, ngram_range=(3, 5),\n                sublinear_tf=True)",
+        "classifier": "LinearSVC(max_iter=2000, random_state=42, tol=0.001)",
+        "features__analyzer": "char",
+        "features__binary": false,
+        "features__decode_error": "strict",
+        "features__dtype": "<class 'numpy.float32'>",
+        "features__encoding": "utf-8",
+        "features__input": "content",
+        "features__lowercase": true,
+        "features__max_df": 1.0,
+        "features__max_features": 50000,
+        "features__min_df": 2,
+        "features__ngram_range": [
+          3,
+          5
+        ],
+        "features__norm": "l2",
+        "features__preprocessor": null,
+        "features__smooth_idf": true,
+        "features__stop_words": null,
+        "features__strip_accents": null,
+        "features__sublinear_tf": true,
+        "features__token_pattern": "(?u)\\b\\w\\w+\\b",
+        "features__tokenizer": null,
+        "features__use_idf": true,
+        "features__vocabulary": null,
+        "classifier__C": 1.0,
+        "classifier__class_weight": null,
+        "classifier__dual": "auto",
+        "classifier__fit_intercept": true,
+        "classifier__intercept_scaling": 1,
+        "classifier__loss": "squared_hinge",
+        "classifier__max_iter": 2000,
+        "classifier__multi_class": "ovr",
+        "classifier__penalty": "l2",
+        "classifier__random_state": 42,
+        "classifier__tol": 0.001,
+        "classifier__verbose": 0
+      },
+      "metrics_from_test_predictions": {
+        "accuracy": 0.9774904687592596,
+        "precision_bad": 0.967651775486827,
+        "recall_bad": 0.9306804160056408,
+        "f1_bad": 0.9488060740840578,
+        "roc_auc": 0.9949974389684775,
+        "confusion_matrix_labels": [
+          "good",
+          "bad"
+        ],
+        "confusion_matrix": [
+          [
+            77848,
+            706
+          ],
+          [
+            1573,
+            21119
+          ]
+        ]
+      },
+      "training_seconds": 116.02035099989735,
+      "batch_preprocessing_seconds": 20.434276700019836,
+      "batch_prediction_seconds": 0.22253390005789697,
+      "batch_mean_ms_per_url": 0.20402594275406172,
+      "single_url_latency": {
+        "measurement": "end-to-end pipeline.predict([one_url]); warmup up to 10; 100 deterministic held-out URLs x 5 repetitions",
+        "n_unique_urls": 100,
+        "repetitions_per_url": 5,
+        "calls": 500,
+        "mean_ms": 1.654840199276805,
+        "median_ms": 1.5222500078380108,
+        "p95_ms": 2.816215029451996
+      },
+      "convergence_warnings": "",
+      "test_feature_matrix": {
+        "shape": [
+          101246,
+          50000
+        ],
+        "type": "sparse_csr",
+        "dtype": "float32",
+        "nnz": 9726773,
+        "bytes": 78219172
+      }
+    },
+    "structural_features_linear_svm": {
+      "parameters": {
+        "memory": null,
+        "steps": [
+          [
+            "features",
+            "Pipeline(steps=[('extract', URLFeatureTransformer()),\n                ('scale', StandardScaler())])"
+          ],
+          [
+            "classifier",
+            "LinearSVC(max_iter=2000, random_state=42, tol=0.001)"
+          ]
+        ],
+        "transform_input": null,
+        "verbose": false,
+        "features": "Pipeline(steps=[('extract', URLFeatureTransformer()),\n                ('scale', StandardScaler())])",
+        "classifier": "LinearSVC(max_iter=2000, random_state=42, tol=0.001)",
+        "features__memory": null,
+        "features__steps": [
+          [
+            "extract",
+            "URLFeatureTransformer()"
+          ],
+          [
+            "scale",
+            "StandardScaler()"
+          ]
+        ],
+        "features__transform_input": null,
+        "features__verbose": false,
+        "features__extract": "URLFeatureTransformer()",
+        "features__scale": "StandardScaler()",
+        "features__extract__shortener_domains": [
+          "bit.ly",
+          "tinyurl.com",
+          "t.co",
+          "goo.gl",
+          "ow.ly",
+          "is.gd",
+          "buff.ly",
+          "adf.ly",
+          "cutt.ly",
+          "rebrand.ly",
+          "shorturl.at",
+          "tiny.cc",
+          "lnkd.in",
+          "bit.do"
+        ],
+        "features__scale__copy": true,
+        "features__scale__with_mean": true,
+        "features__scale__with_std": true,
+        "classifier__C": 1.0,
+        "classifier__class_weight": null,
+        "classifier__dual": "auto",
+        "classifier__fit_intercept": true,
+        "classifier__intercept_scaling": 1,
+        "classifier__loss": "squared_hinge",
+        "classifier__max_iter": 2000,
+        "classifier__multi_class": "ovr",
+        "classifier__penalty": "l2",
+        "classifier__random_state": 42,
+        "classifier__tol": 0.001,
+        "classifier__verbose": 0
+      },
+      "metrics_from_test_predictions": {
+        "accuracy": 0.8494952887027636,
+        "precision_bad": 0.9540692007797271,
+        "recall_bad": 0.3450995945707738,
+        "f1_bad": 0.5068608414239483,
+        "roc_auc": 0.7888046975590945,
+        "confusion_matrix_labels": [
+          "good",
+          "bad"
+        ],
+        "confusion_matrix": [
+          [
+            78177,
+            377
+          ],
+          [
+            14861,
+            7831
+          ]
+        ]
+      },
+      "training_seconds": 323.77367669995874,
+      "batch_preprocessing_seconds": 55.05187750002369,
+      "batch_prediction_seconds": 0.0464070001617074,
+      "batch_mean_ms_per_url": 0.5442020869978607,
+      "single_url_latency": {
+        "measurement": "end-to-end pipeline.predict([one_url]); warmup up to 10; 100 deterministic held-out URLs x 5 repetitions",
+        "n_unique_urls": 100,
+        "repetitions_per_url": 5,
+        "calls": 500,
+        "mean_ms": 0.8525410010479391,
+        "median_ms": 0.797600019723177,
+        "p95_ms": 1.1919949902221552
+      },
+      "convergence_warnings": "",
+      "test_feature_matrix": {
+        "shape": [
+          101246,
+          16
+        ],
+        "type": "dense",
+        "dtype": "float32",
+        "bytes": 6479744
+      }
+    },
+    "combined_char_tfidf_structural_linear_svm": {
+      "parameters": {
+        "memory": null,
+        "steps": [
+          [
+            "features",
+            "FeatureUnion(n_jobs=1,\n             transformer_list=[('char_tfidf',\n                                TfidfVectorizer(analyzer='char',\n                                                dtype=<class 'numpy.float32'>,\n                                                max_features=50000, min_df=2,\n                                                ngram_range=(3, 5),\n                                                sublinear_tf=True)),\n                               ('url_structure',\n                                Pipeline(steps=[('extract',\n                                                 URLFeatureTransformer()),\n                                                ('scale', StandardScaler())]))])"
+          ],
+          [
+            "classifier",
+            "LinearSVC(max_iter=2000, random_state=42, tol=0.001)"
+          ]
+        ],
+        "transform_input": null,
+        "verbose": false,
+        "features": "FeatureUnion(n_jobs=1,\n             transformer_list=[('char_tfidf',\n                                TfidfVectorizer(analyzer='char',\n                                                dtype=<class 'numpy.float32'>,\n                                                max_features=50000, min_df=2,\n                                                ngram_range=(3, 5),\n                                                sublinear_tf=True)),\n                               ('url_structure',\n                                Pipeline(steps=[('extract',\n                                                 URLFeatureTransformer()),\n                                                ('scale', StandardScaler())]))])",
+        "classifier": "LinearSVC(max_iter=2000, random_state=42, tol=0.001)",
+        "features__n_jobs": 1,
+        "features__transformer_list": [
+          [
+            "char_tfidf",
+            "TfidfVectorizer(analyzer='char', dtype=<class 'numpy.float32'>,\n                max_features=50000, min_df=2, ngram_range=(3, 5),\n                sublinear_tf=True)"
+          ],
+          [
+            "url_structure",
+            "Pipeline(steps=[('extract', URLFeatureTransformer()),\n                ('scale', StandardScaler())])"
+          ]
+        ],
+        "features__transformer_weights": null,
+        "features__verbose": false,
+        "features__verbose_feature_names_out": true,
+        "features__char_tfidf": "TfidfVectorizer(analyzer='char', dtype=<class 'numpy.float32'>,\n                max_features=50000, min_df=2, ngram_range=(3, 5),\n                sublinear_tf=True)",
+        "features__url_structure": "Pipeline(steps=[('extract', URLFeatureTransformer()),\n                ('scale', StandardScaler())])",
+        "features__char_tfidf__analyzer": "char",
+        "features__char_tfidf__binary": false,
+        "features__char_tfidf__decode_error": "strict",
+        "features__char_tfidf__dtype": "<class 'numpy.float32'>",
+        "features__char_tfidf__encoding": "utf-8",
+        "features__char_tfidf__input": "content",
+        "features__char_tfidf__lowercase": true,
+        "features__char_tfidf__max_df": 1.0,
+        "features__char_tfidf__max_features": 50000,
+        "features__char_tfidf__min_df": 2,
+        "features__char_tfidf__ngram_range": [
+          3,
+          5
+        ],
+        "features__char_tfidf__norm": "l2",
+        "features__char_tfidf__preprocessor": null,
+        "features__char_tfidf__smooth_idf": true,
+        "features__char_tfidf__stop_words": null,
+        "features__char_tfidf__strip_accents": null,
+        "features__char_tfidf__sublinear_tf": true,
+        "features__char_tfidf__token_pattern": "(?u)\\b\\w\\w+\\b",
+        "features__char_tfidf__tokenizer": null,
+        "features__char_tfidf__use_idf": true,
+        "features__char_tfidf__vocabulary": null,
+        "features__url_structure__memory": null,
+        "features__url_structure__steps": [
+          [
+            "extract",
+            "URLFeatureTransformer()"
+          ],
+          [
+            "scale",
+            "StandardScaler()"
+          ]
+        ],
+        "features__url_structure__transform_input": null,
+        "features__url_structure__verbose": false,
+        "features__url_structure__extract": "URLFeatureTransformer()",
+        "features__url_structure__scale": "StandardScaler()",
+        "features__url_structure__extract__shortener_domains": [
+          "bit.ly",
+          "tinyurl.com",
+          "t.co",
+          "goo.gl",
+          "ow.ly",
+          "is.gd",
+          "buff.ly",
+          "adf.ly",
+          "cutt.ly",
+          "rebrand.ly",
+          "shorturl.at",
+          "tiny.cc",
+          "lnkd.in",
+          "bit.do"
+        ],
+        "features__url_structure__scale__copy": true,
+        "features__url_structure__scale__with_mean": true,
+        "features__url_structure__scale__with_std": true,
+        "classifier__C": 1.0,
+        "classifier__class_weight": null,
+        "classifier__dual": "auto",
+        "classifier__fit_intercept": true,
+        "classifier__intercept_scaling": 1,
+        "classifier__loss": "squared_hinge",
+        "classifier__max_iter": 2000,
+        "classifier__multi_class": "ovr",
+        "classifier__penalty": "l2",
+        "classifier__random_state": 42,
+        "classifier__tol": 0.001,
+        "classifier__verbose": 0
+      },
+      "metrics_from_test_predictions": {
+        "accuracy": 0.9787053315686546,
+        "precision_bad": 0.9700173944886936,
+        "recall_bad": 0.9338533403842764,
+        "f1_bad": 0.9515918990524945,
+        "roc_auc": 0.9955609218907444,
+        "confusion_matrix_labels": [
+          "good",
+          "bad"
+        ],
+        "confusion_matrix": [
+          [
+            77899,
+            655
+          ],
+          [
+            1501,
+            21191
+          ]
+        ]
+      },
+      "training_seconds": 414.4442245999817,
+      "batch_preprocessing_seconds": 84.65080090006813,
+      "batch_prediction_seconds": 0.21566480002366006,
+      "batch_mean_ms_per_url": 0.8382204304376646,
+      "single_url_latency": {
+        "measurement": "end-to-end pipeline.predict([one_url]); warmup up to 10; 100 deterministic held-out URLs x 5 repetitions",
+        "n_unique_urls": 100,
+        "repetitions_per_url": 5,
+        "calls": 500,
+        "mean_ms": 4.243132405448705,
+        "median_ms": 4.4423999497666955,
+        "p95_ms": 6.203579972498118
+      },
+      "convergence_warnings": "",
+      "test_feature_matrix": {
+        "shape": [
+          101246,
+          50016
+        ],
+        "type": "sparse_csr",
+        "dtype": "float32",
+        "nnz": 11346709,
+        "bytes": 91178660
+      }
+    }
+  },
+  "test_metrics_only": true,
+  "threshold_tuning": false,
+  "existing_phase3_baseline": {
+    "path": "results/baseline_results.csv",
+    "sha256": "518752ab7b30e2db2784909c9ada42a7b4a4fca3eb93ca84e02ea524778b2abb",
+    "metrics": {
+      "accuracy": 0.9774904687592596,
+      "precision_bad": 0.967651775486827,
+      "recall_bad": 0.9306804160056408,
+      "f1_bad": 0.9488060740840578,
+      "roc_auc": 0.9949974389684775
+    },
+    "reproduction_matches_existing_metrics": true
+  },
+  "error_analysis": {
+    "path": "results\\url_feature_error_analysis.csv",
+    "rows_with_error_in_either_model": 2537,
+    "case_counts": {
+      "both_false_negative": 1343,
+      "combined_error_baseline_correct": 258,
+      "baseline_error_combined_corrected": 381,
+      "both_false_positive": 555
+    },
+    "raw_urls_stored": false,
+    "identification": "SHA-256 of raw URL; no URLs were visited"
+  },
+  "runtime": {
+    "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu_count": 8,
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "peak_working_set_bytes": 1988521984
+  },
+  "outputs": {
+    "results_csv": "results\\url_feature_results.csv",
+    "confusion_matrices": "results\\url_feature_confusion_matrices",
+    "error_analysis": "results\\url_feature_error_analysis.csv",
+    "metadata": "results/url_feature_experiment_metadata.json"
+  }
+}

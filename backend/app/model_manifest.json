@@ -1,0 +1,16 @@
+{
+  "model_version": "phase5-hybrid-urlbert-v6-32f37fb08fe8",
+  "checkpoint_revision": "020744435b3be870dabb2bba0b41237bea69b84b",
+  "assets_sha256": {
+    "hybrid_artifact.joblib": "32f37fb08fe86e7f4a2358a27570f6c24653a6f742a47df98c0591cb54fc6e5c",
+    "model.safetensors": "880ec26f8ffa1ded0271d9eaac9ac89142150670097b8265b6c36078d754858a",
+    "tokenizer.json": "fb33f4dcbb63482e875a8c40ed58a6cbb5231e8b94f9001b0981a34c18cf5877",
+    "config.json": "e03f3be6c5367503398e2f376d427b858126628d71edf6d8c5657898214b422a"
+  },
+  "label_mapping": {
+    "good": "legitimate / 0",
+    "bad": "phishing / 1"
+  },
+  "score_semantics": "LinearSVC decision_function; not a calibrated probability",
+  "risk_score_semantics": "Independent transparent URL-feature heuristic; not model output"
+}

@@ -1,0 +1,91 @@
+{
+  "long_url_threshold_train_95th_percentile_chars": 111.0,
+  "groups": {
+    "transformer": {
+      "long_train_p95": {
+        "rows": 5174,
+        "accuracy": 0.9945883262466177,
+        "false_negatives": 7,
+        "false_positives": 21
+      },
+      "deep_path": {
+        "rows": 7316,
+        "accuracy": 0.9937124111536358,
+        "false_negatives": 17,
+        "false_positives": 29
+      },
+      "suspicious_subdomains_approx": {
+        "rows": 1978,
+        "accuracy": 0.9762386248736097,
+        "false_negatives": 14,
+        "false_positives": 33
+      },
+      "percent_encoded": {
+        "rows": 2927,
+        "accuracy": 0.9914588315681585,
+        "false_negatives": 12,
+        "false_positives": 13
+      },
+      "misleading_brand_string_heuristic": {
+        "rows": 1624,
+        "accuracy": 0.9913793103448276,
+        "false_negatives": 8,
+        "false_positives": 6
+      },
+      "ip_literal": {
+        "rows": 767,
+        "accuracy": 0.9869621903520208,
+        "false_negatives": 0,
+        "false_positives": 10
+      }
+    },
+    "hybrid": {
+      "long_train_p95": {
+        "rows": 5174,
+        "accuracy": 0.9971008890606881,
+        "false_negatives": 8,
+        "false_positives": 7
+      },
+      "deep_path": {
+        "rows": 7316,
+        "accuracy": 0.9965828321487151,
+        "false_negatives": 14,
+        "false_positives": 11
+      },
+      "suspicious_subdomains_approx": {
+        "rows": 1978,
+        "accuracy": 0.9888776541961577,
+        "false_negatives": 15,
+        "false_positives": 7
+      },
+      "percent_encoded": {
+        "rows": 2927,
+        "accuracy": 0.9955585924154424,
+        "false_negatives": 10,
+        "false_positives": 3
+      },
+      "misleading_brand_string_heuristic": {
+        "rows": 1624,
+        "accuracy": 0.9919950738916257,
+        "false_negatives": 9,
+        "false_positives": 4
+      },
+      "ip_literal": {
+        "rows": 767,
+        "accuracy": 0.9895697522816167,
+        "false_negatives": 1,
+        "false_positives": 7
+      }
+    }
+  },
+  "limitations": "Heuristic URL groups; random URL split; no domain-held-out claim.",
+  "transformer_error_counts": {
+    "false_negatives": 1303,
+    "false_positives": 1064
+  },
+  "hybrid_error_counts": {
+    "false_negatives": 1113,
+    "false_positives": 538
+  },
+  "transformer_hybrid_disagreement_count": 2052
+}

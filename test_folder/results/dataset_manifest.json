@@ -1,0 +1,53 @@
+{
+  "seed": 20261117,
+  "selection": "random without replacement from saved held-out test partition only",
+  "source_dataset": "Dataset/phishing_site_urls.csv",
+  "source_sha256": "b1a7c26b354632c80817e10af154c4e5007f9480fb43a8ac2730491500fa2780",
+  "split_manifest_sha256": "934f5af18af2334a1ad9c21167cdd98b6dcf01bbc53090bccaa08819d68c8108",
+  "source_rows": 549346,
+  "modeling_rows": 506228,
+  "train_rows": 404982,
+  "test_rows": 101246,
+  "train_class_distribution": {
+    "good": 314215,
+    "bad": 90767
+  },
+  "test_class_distribution": {
+    "good": 78554,
+    "bad": 22692
+  },
+  "training_normalized_url_overlap": 0,
+  "overlap_between_evaluation_files": 0,
+  "datasets": {
+    "good_urls.csv": {
+      "rows": 1000,
+      "class_distribution": {
+        "good": 1000
+      },
+      "file_sha256": "a6e6a21fde2a137002c133a93ecea2b06e3b3afaa6f28ed845790bb22a52bd4a"
+    },
+    "bad_urls.csv": {
+      "rows": 1000,
+      "class_distribution": {
+        "bad": 1000
+      },
+      "file_sha256": "66841364835e8a827a5141219a9e8d707963113408be3311368e89a5842e8318"
+    },
+    "mixed_urls.csv": {
+      "rows": 1000,
+      "class_distribution": {
+        "good": 500,
+        "bad": 500
+      },
+      "file_sha256": "bc74f4a21a01ba6f364cf09dad34463e80789e2accc710e6ff576f68bcbc5ccb"
+    }
+  },
+  "split_file_sha256": {
+    "train.csv": "05499b2fce4cd14daed487303bd3cd7fbfd1939d330b17ca3004c9b65cf499d0",
+    "test.csv": "371417c0ea06b0af930fcd8f46eec6efc73445711f27c684c276bcbe5ec4c142",
+    "split_manifest.csv": "934f5af18af2334a1ad9c21167cdd98b6dcf01bbc53090bccaa08819d68c8108",
+    "metadata.json": "226b8e0ca1b1d837059f5958cde4c719ca1ba28117f0754554c5b27a84eba9b6"
+  },
+  "generated_utc": "2026-11-17T06:42:35.161085+00:00",
+  "independence_note": "Internal saved holdout only; not external validation."
+}

@@ -1,1 +1,68 @@
 env
+__pycache__/
+data/splits/
+
+# Generated Phase 5 embeddings and predictions
+results/transformer_cache/
+results/*_predictions.csv
+results/*.joblib
+results/transformer_head.npz
+models/transformer/
+
+# Phase 6 local app data and frontend build outputs
+.env
+.env.*
+!.env.example
+backend/data/*.db
+backend/data/*.db-*
+backend/data/reports/
+*.pdf
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Logs and temporary files
+*.log
+logs/
+temp/
+tmp/
+
+# Model caches and downloaded weights
+.cache/
+**/.cache/
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

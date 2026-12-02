@@ -1,0 +1,1 @@
+﻿export default function EmptyState({title="No scans yet",body="Scan a URL to create live application statistics."}:{title?:string;body?:string}){return <div className="empty-state"><div className="empty-mark">—</div><strong>{title}</strong><p>{body}</p></div>}

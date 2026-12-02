@@ -1,0 +1,11 @@
+﻿export type Prediction={scan_id:number;input_url:string;prediction:"phishing"|"legitimate";decision_score:number;confidence:{value:number;kind:string;probability_calibrated:false};risk_score:number;risk_level:"low"|"guarded"|"elevated"|"high";risk_factors:{key:string;points:number;observation:string}[];characteristics:Record<string,string|number|boolean>;explanation:string;model_version:string;processing_ms:number;recommendation:string};
+export type BatchResponse={results:{ok:boolean;input_url:string;result:Prediction|null;error:string|null}[];processed:number;rejected:number};
+export type HistoryItem={id:number;url_display:string;prediction:"phishing"|"legitimate";decision_score:number;risk_score:number;risk_level:string;created_at:string;model_version:string;processing_ms:number;characteristics:Record<string,string|number|boolean>};
+export type HistoryPage={items:HistoryItem[];page:number;page_size:number;total:number};
+export type Analytics={total_scans:number;phishing_count:number;legitimate_count:number;risk_distribution:Record<string,number>;daily_activity:{date:string;phishing:number;legitimate:number}[];window_days:number};
+export type Health={status:"ready"|"degraded";model_ready:boolean;database_ready:boolean;model_version:string|null};
+export type ModelInfo={name:string;version:string;positive_class:string;negative_class:string;checkpoint_revision:string;model_artifact_sha256:string;test_metrics:Record<string,any>;probability_calibrated:false;split_protocol:string;limitations:string[]};
+export type AIExplanation={executive_summary:string;prediction_explanation:string;suspicious_indicators:string[];risk_assessment:string;security_recommendations:string[];technical_analysis:string;limitations:string[];concise_conclusion:string};
+export type Analysis=Prediction&{ai_status:"generated"|"unavailable";ai_model:string;ai_explanation:AIExplanation;analysis_timestamp:string;confidence_interpretation:string};
+export type ReportMetadata={report_id:string;scan_id:number;url_display:string;prediction:"phishing"|"legitimate";ai_status:"generated"|"unavailable"|"fallback";created_at:string;preview_url:string;download_url:string};
+export type ReportPage={items:ReportMetadata[];page:number;page_size:number;total:number};

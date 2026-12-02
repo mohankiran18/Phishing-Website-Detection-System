@@ -1,0 +1,119 @@
+{
+  "model": "CrabInHoney/urlbert-tiny-v6",
+  "checkpoint_revision": "020744435b3be870dabb2bba0b41237bea69b84b",
+  "seed": 42,
+  "max_length": 256,
+  "pooling": "CLS + masked mean, concatenated",
+  "encoder_frozen": true,
+  "head": "StandardScaler + SGDClassifier(log_loss, alpha=1e-4, average=True), five shuffled epochs; trained on train embeddings only",
+  "metrics_from_test_predictions": {
+    "accuracy": 0.9766212986192047,
+    "precision_bad": 0.9526121231015899,
+    "recall_bad": 0.9425788824255245,
+    "f1_bad": 0.9475689445121276,
+    "roc_auc": 0.9923446915100436,
+    "confusion_matrix_labels": [
+      "good",
+      "bad"
+    ],
+    "confusion_matrix": [
+      [
+        77490,
+        1064
+      ],
+      [
+        1303,
+        21389
+      ]
+    ],
+    "false_positive_rate": 0.013544822669755837,
+    "false_negative_rate": 0.057421117574475586
+  },
+  "train_rows": 404982,
+  "test_rows": 101246,
+  "split_manifest_sha256": "934f5af18af2334a1ad9c21167cdd98b6dcf01bbc53090bccaa08819d68c8108",
+  "source_sha256": "b1a7c26b354632c80817e10af154c4e5007f9480fb43a8ac2730491500fa2780",
+  "train_row_ids_sha256": "bdc60a5ba632cbee3c9e5bab823136955c8c7d86fd7ea5fb45a494147fd257e8",
+  "test_row_ids_sha256": "fd62e83f4266edc40d1e4959af629b0cfce4f5619ae80d85e975d8fa77e4679b",
+  "embedding_seconds": {
+    "train": 15.299728099955246,
+    "test": 324.09856029995717
+  },
+  "reused_cache_prefix_rows": {
+    "train_embeddings.npy": 393888,
+    "test_embeddings.npy": 0
+  },
+  "peak_working_set_bytes": 1707982848,
+  "model_size_bytes": 8676340,
+  "single_url_latency_ms": {
+    "median": 9.355049929581583,
+    "p95": 25.99845001241192
+  },
+  "cuda_peak_allocated_bytes": 46214144,
+  "runtime": {
+    "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "numpy": "2.5.2",
+    "scikit_learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.13.0+cu126",
+    "transformers": "5.14.1"
+  },
+  "prediction_file": "results/transformer_predictions.csv",
+  "head_parameters": {
+    "alpha": 0.0001,
+    "average": true,
+    "class_weight": null,
+    "early_stopping": false,
+    "epsilon": 0.1,
+    "eta0": 0.01,
+    "fit_intercept": true,
+    "l1_ratio": 0.15,
+    "learning_rate": "optimal",
+    "loss": "log_loss",
+    "max_iter": 1000,
+    "n_iter_no_change": 5,
+    "n_jobs": null,
+    "penalty": "l2",
+    "power_t": 0.5,
+    "random_state": 42,
+    "shuffle": true,
+    "tol": 0.001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "scaler_parameters": {
+    "copy": true,
+    "with_mean": true,
+    "with_std": true
+  },
+  "positive_class": "bad (phishing), integer 1",
+  "negative_class": "good (legitimate), integer 0",
+  "threshold_tuning_on_test": false,
+  "prediction_sha256": "bb41edf86e6bd60dbc38f0023a3c26a80d192a1049b46fb6037ab34d4e55c5a7",
+  "training_seconds": {
+    "train_embedding_extraction_this_invocation": 15.299728099955246,
+    "reused_train_embedding_rows": 393888,
+    "total_train_embedding_extraction_seconds": null,
+    "classification_head": 23.32690760004334,
+    "note": "The initial partial extraction attempt stopped on surrounding-whitespace input before recording elapsed time; exact total train-embedding wall time is unavailable."
+  },
+  "batch_inference": {
+    "test_embedding_extraction_seconds": 324.09856029995717,
+    "head_scoring_seconds": 0.24538879981264472,
+    "total_seconds": 324.3439490997698,
+    "mean_ms_per_url": 3.2035235871024024
+  },
+  "embedding_cache": {
+    "train_shape": [
+      404982,
+      256
+    ],
+    "test_shape": [
+      101246,
+      256
+    ],
+    "dtype": "float32",
+    "fit_split": "train embeddings head only"
+  }
+}
