@@ -1,21 +1,36 @@
-# Backend deployment
+# Hugging Face Spaces deployment
 
-## Hugging Face Spaces (Docker)
+## Create the Space
 
-1. Sign in to Hugging Face and create a new Space. Choose **Docker** as the SDK and select CPU Basic if it is available to your account. CPU Basic currently lists 2 vCPU, 16 GB RAM, and no hourly compute charge; Hugging Face currently requires a paid plan or a community grant to run Docker/Gradio compute Spaces. Check the current [Spaces hardware and billing documentation](https://huggingface.co/docs/hub/spaces-overview) before creating the Space.
-2. Ensure the repository you push includes this `Dockerfile`, `requirements.txt`, `backend/`, `src/`, and the runtime model artifacts `models/transformer/urlbert_tiny_v6/` and `results/hybrid_artifact.joblib` plus `results/hybrid_metadata.json`. The transformer checkpoint and classifier are required at startup; training data, notebooks, and cached embeddings are not used by the deployed app.
-3. Push the repository to the Space's Git remote. Hugging Face builds the Docker image from the repository root. The image installs CPU-only PyTorch before the Python requirements, and binds to the Space-provided `PORT` (7860 by default).
-4. In the Space, open **Settings → Variables and secrets → New secret**, set the name to `GEMINI_API_KEY`, and set its value to your Gemini API key. The explanation endpoint falls back to URL heuristics if the secret is absent or Gemini is unavailable. Do not commit API keys.
-5. Wait for the Space to finish building, then open `https://<user>-<space>.hf.space/api/health`. It should return JSON with model and Gemini configuration status. The root `/health` endpoint is also available.
-6. On each laptop, install the extension by opening `chrome://extensions`, enabling **Developer mode**, clicking **Load unpacked**, and selecting this repository's `browser-extension-v2/` folder. Open the extension popup, paste `https://<user>-<space>.hf.space` into **Backend API URL**, and click **Save & Test**. The setting is stored in that browser's local extension storage.
+1. Open [Create a new Space](https://huggingface.co/new-space), choose owner `mohan052004`, name it `phishing-detection-api`, select **Gradio** and the **Blank** template, then choose **CPU Basic**.
+2. Hugging Face lists CPU Basic as having no hourly compute charge, but its current documentation says Gradio/Docker compute Spaces require a PRO subscription (or organization plan) or a community grant. Confirm the account requirement before creating the Space; this tier is not currently available to every free account. See [Spaces hardware and billing](https://huggingface.co/docs/hub/spaces-overview) and [managing Spaces](https://huggingface.co/docs/huggingface_hub/guides/manage-spaces).
+3. Confirm the Space uses the repository's `README.md` metadata (`sdk: gradio`, `app_file: app.py`). `app.py` launches the FastAPI app with Uvicorn on the `PORT` supplied by Spaces (7860 by default).
 
-## Local backend
+## Push this repository to the Space
 
-Copy `.env.example` to `.env`, optionally set `GEMINI_API_KEY`, then run `python -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000`. Keep the extension backend URL as `http://127.0.0.1:8000` when testing on that same computer. For a LAN address, use the server's reachable IP and allow inbound connections on the chosen port.
+Install Git LFS if needed (`git lfs install`) and authenticate with a Hugging Face **Write** token when Git prompts. In PowerShell, from the repository root:
 
-## Runtime notes
+```powershell
+git remote add hf https://huggingface.co/spaces/mohan052004/phishing-detection-api
+git push hf main
+```
 
-- CORS allows configured `CORS_ORIGINS`, unpacked `chrome-extension://` origins, and localhost/127.0.0.1 development origins. The extension uses ordinary HTTP(S) requests to the backend.
-- The backend analyzes submitted URL text; it does not visit the destination.
-- Runtime assets are explicit Docker copies. If your Git host omits the ignored model files, add the checkpoint files and classifier artifact to the deployment repository before pushing.
-- `GEMINI_API_KEY` is a server-side secret. `/api/health` reports only whether it is configured.
+If the `hf` remote already exists, update it instead:
+
+```powershell
+git remote set-url hf https://huggingface.co/spaces/mohan052004/phishing-detection-api
+git push hf main
+```
+
+The repository's `.gitattributes` assigns Git LFS to the two tracked files over Hugging Face's 10 MB regular-file push limit. Their working copies are left untouched by this deployment configuration. Before an initial push of the full GitHub history, make sure those existing large-file revisions are represented as LFS objects in the history being pushed; adding attributes alone does not rewrite earlier commits.
+
+## Configure Gemini and verify
+
+1. In the Space, open **Settings → Variables and secrets**, add a secret named `GEMINI_API_KEY`, and paste the key as its value. Keep the key out of Git.
+2. Wait for the build to finish, then open <https://mohan052004-phishing-detection-api.hf.space/api/health>. A healthy response reports `status: "ok"`, `model_loaded: true`, and whether Gemini is configured.
+3. The root endpoint at <https://mohan052004-phishing-detection-api.hf.space/> returns the service status. API documentation is at <https://mohan052004-phishing-detection-api.hf.space/docs>.
+4. In Chrome, open `chrome://extensions`, enable **Developer mode**, select **Load unpacked**, and choose `browser-extension-v2/`. In its popup, set the Backend API URL to `https://mohan052004-phishing-detection-api.hf.space` and click **Save & Test**.
+
+## Local run
+
+Install dependencies with `python -m pip install -r requirements.txt`, then run `python app.py`. The launcher uses port 7860 by default; set `PORT` to override it. For the extension's local default backend, run `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000` instead.

@@ -46,9 +46,9 @@ def create_app(model_service=None, database_url: str | None = None, initialize_m
         yield
         engine.dispose()
 
-    app = FastAPI(title="Phishing Detection Research API", version="1.0.0",
+    app = FastAPI(title="Signal Shield Phishing Detection API", version="1.0.0",
                   description="Offline URL classification using the verified Phase 5 hybrid model. Submitted URLs are never fetched.",
-                  docs_url="/api/docs", redoc_url="/api/redoc", openapi_url="/api/openapi.json", lifespan=lifespan)
+                  docs_url="/docs", redoc_url="/api/redoc", openapi_url="/api/openapi.json", lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=cors_origins(),
                        allow_origin_regex=r"^(chrome-extension://.*|http://localhost:\d+|http://127\.0\.0\.1:\d+)$",
                        allow_credentials=False, allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
@@ -66,6 +66,11 @@ def create_app(model_service=None, database_url: str | None = None, initialize_m
         return await call_next(request)
 
     app.include_router(router)
+    @app.get("/")
+    def root():
+        return {"status": "ok", "service": "Signal Shield Phishing Detection API",
+                "health": "/api/health", "docs": "/docs"}
+
     @app.get("/health")
     def root_health(request: Request):
         model = request.app.state.model_service

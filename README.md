@@ -1,3 +1,10 @@
+---
+title: Phishing Detection API
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # Phishing Website Detection System
 
 This repository contains the original Flask and notebook implementation, preserved as the reference baseline, plus reproducible research experiments from Phases 2 through 5. The Phase 5 model scripts are offline: they classify URL strings and do not visit submitted URLs.

@@ -1,0 +1,2 @@
+research_notebooks/00_reference_implementation/Dataset/phishing_site_urls.csv filter=lfs diff=lfs merge=lfs -text
+research_notebooks/00_reference_implementation/phishing_mnb.pkl filter=lfs diff=lfs merge=lfs -text
