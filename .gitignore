@@ -59,6 +59,15 @@ tmp/
 *.pth
 *.bin
 
+# Runtime artifacts required by the API deployment
+!results/hybrid_artifact.joblib
+!models/transformer/
+!models/transformer/urlbert_tiny_v6/
+!models/transformer/urlbert_tiny_v6/config.json
+!models/transformer/urlbert_tiny_v6/model.safetensors
+!models/transformer/urlbert_tiny_v6/tokenizer.json
+!models/transformer/urlbert_tiny_v6/tokenizer_config.json
+
 # IDE
 .vscode/
 .idea/

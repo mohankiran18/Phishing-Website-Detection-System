@@ -40,6 +40,13 @@ def validate_public_url(url: str) -> str:
         raise ValueError("URL structure is invalid") from exc
     return url
 
+def normalize_model_url(url: str) -> str:
+    """Match training text inputs: remove scheme and trailing slash only."""
+    value = url.strip()
+    if "://" in value:
+        value = value.split("://", 1)[1]
+    return value.rstrip("/")
+
 def risk_assessment(url: str, features: dict[str, float]) -> tuple[int, str, list[dict], dict]:
     parts = urlsplit(url if "://" in url else "//" + url)
     depth = sum(bool(segment) for segment in parts.path.split("/"))
@@ -109,9 +116,10 @@ class ModelService:
         if not urls:
             return []
         started = time.perf_counter()
+        model_urls = [normalize_model_url(url) for url in urls]
         with self._lock:
-            embeddings = self.encoder.encode(urls, batch_size=16)
-            scores = self.detector.decision_features(urls, embeddings)
+            embeddings = self.encoder.encode(model_urls, batch_size=16)
+            scores = self.detector.decision_features(model_urls, embeddings, structural_urls=urls)
         elapsed_ms = (time.perf_counter() - started) * 1000
         output = []
         for url, score in zip(urls, scores, strict=True):

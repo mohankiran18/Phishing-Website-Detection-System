@@ -21,11 +21,12 @@ from backend.app.models.report import ReportRecord
 from backend.app.models.analysis import AnalysisExplanationRecord
 from backend.app.schemas import (AnalyticsResponse, AnalyzeResponse, BatchItem, BatchPredictRequest, BatchPredictResponse,
                                  HealthResponse, HistoryPage, ModelInfoResponse, PredictRequest, PredictionResponse,
-                                 ReportGenerateRequest, ReportMetadata, ReportPage)
+                                 ReportGenerateRequest, ReportMetadata, ReportPage, ExplainRequest, ExplainResponse)
 from backend.app.services.history import add_record, analytics, export_csv, serialize_record, sanitized_url_display
 from backend.app.services.inference import validate_public_url
 from backend.app.services.pdf_report import build_pdf_report
 from backend.app.services.report_ai import AIExplanation, ExplanationResult, unavailable_explanation
+from backend.app.services.gemini_explainer import gemini_configured
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api")
@@ -91,8 +92,14 @@ def health(request: Request, db: Session = Depends(get_db)):
         database_ready = False
     model = request.app.state.model_service
     ready = model is not None and database_ready
-    return {"status": "ready" if ready else "degraded", "model_ready": model is not None,
-            "database_ready": database_ready, "model_version": model.version if model else None}
+    return {"status": "ok" if ready else "degraded", "model_ready": model is not None,
+            "model_loaded": model is not None, "database_ready": database_ready,
+            "model_version": model.version if model else None,
+            "gemini_configured": gemini_configured()}
+
+@router.post("/explain", response_model=ExplainResponse, dependencies=[Depends(enforce_rate_limit)])
+def explain(payload: ExplainRequest, request: Request):
+    return request.app.state.gemini_url_explainer.explain(payload.model_dump())
 
 @router.get("/model-info", response_model=ModelInfoResponse)
 def model_info(request: Request):

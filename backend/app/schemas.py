@@ -53,10 +53,24 @@ class BatchPredictResponse(BaseModel):
     rejected: int
 
 class HealthResponse(BaseModel):
-    status: Literal["ready", "degraded"]
+    status: Literal["ok", "ready", "degraded"]
     model_ready: bool
+    model_loaded: bool = False
     database_ready: bool
     model_version: str | None = None
+    gemini_configured: bool = False
+
+class ExplainRequest(StrictSchema):
+    url: URLText
+    prediction: Literal["phishing", "legitimate"]
+    risk_score: float = Field(ge=0, le=100)
+    risk_level: str = Field(min_length=1, max_length=32)
+    decision_score: float | None = None
+
+class ExplainResponse(BaseModel):
+    explanation: str
+    bullets: list[str]
+    source: Literal["gemini", "heuristic_fallback"]
 
 class ModelInfoResponse(BaseModel):
     name: str

@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal Shield</title><link rel="stylesheet" href="popup.css"></head><body><main>
+  <header><div><h1>Signal Shield</h1><p>URL phishing protection</p></div><span id="status" class="pill">Checking backend…</span></header>
+  <label for="apiBase">Backend API URL</label><div class="row"><input id="apiBase" type="url" spellcheck="false" placeholder="http://127.0.0.1:8000"><button id="save">Save &amp; Test</button></div>
+  <button id="scan" class="scan">Scan Current Tab</button><section id="result" hidden><div class="result-head"><strong id="prediction"></strong><span id="score"></span></div><p id="summary"></p><ul id="bullets"></ul></section><p id="error" role="status"></p>
+</main><script type="module" src="popup.js"></script></body></html>

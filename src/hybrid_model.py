@@ -27,8 +27,8 @@ class HybridURLDetector:
         self.vectorizer=default_vectorizer(); self.structural_scaler=StandardScaler(); self.embedding_scaler=StandardScaler(); self.projection=GaussianRandomProjection(n_components=16,random_state=42); self.classifier=LinearSVC(C=1.0,dual="auto",max_iter=2000,tol=1e-3,random_state=seed)
     def fit_features(self,urls,embeddings,y):
         Xtf=self.vectorizer.fit_transform(urls); S=extract_feature_array(urls); X,self.structural_scaler,self.embedding_scaler,self.projection=fuse_features(Xtf,S,embeddings,fit=True,projection=self.projection); self.classifier.fit(X,y); self.fitted_=True; return self
-    def decision_features(self,urls,embeddings):
-        Xtf=self.vectorizer.transform(urls); S=extract_feature_array(urls); X,_,_,_=fuse_features(Xtf,S,embeddings,self.structural_scaler,self.embedding_scaler,projection=self.projection); return self.classifier.decision_function(X)
+    def decision_features(self,urls,embeddings,structural_urls=None):
+        Xtf=self.vectorizer.transform(urls); S=extract_feature_array(structural_urls if structural_urls is not None else urls); X,_,_,_=fuse_features(Xtf,S,embeddings,self.structural_scaler,self.embedding_scaler,projection=self.projection); return self.classifier.decision_function(X)
     def predict_batch(self,urls,batch_size=16):
         if self.encoder is None:
             from src.transformer_model import URLBERTEncoder

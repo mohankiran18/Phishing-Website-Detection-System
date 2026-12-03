@@ -29,7 +29,7 @@ def client():
 
 def test_health_openapi_and_actual_model_info(client):
     health=client.get("/api/health").json()
-    assert health["status"]=="ready" and health["database_ready"] and health["model_ready"]
+    assert health["status"]=="ok" and health["database_ready"] and health["model_ready"] and health["model_loaded"]
     assert client.get("/api/openapi.json").status_code==200
     info=client.get("/api/model-info").json()
     assert info["test_metrics"]["accuracy"]==pytest.approx(0.9836931829405606)

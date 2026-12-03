@@ -1,16 +1,19 @@
 {
   "seed": 42,
+  "encoder_checkpoint": "CrabInHoney/urlbert-tiny-v6",
+  "checkpoint_revision": "020744435b3be870dabb2bba0b41237bea69b84b",
+  "encoder_frozen": true,
   "positive_class": "bad (phishing), integer 1",
   "negative_class": "good (legitimate), integer 0",
   "threshold_tuning_on_test": false,
   "runtime": {
-    "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
     "platform": "Windows-11-10.0.26300-SP0",
     "numpy": "2.5.2",
     "scipy": "1.18.1",
     "scikit_learn": "1.9.1",
     "torch": "2.13.0+cu126",
-    "transformers": "5.14.1"
+    "transformers": "5.23.0"
   },
   "features": {
     "character_tfidf_fit": "train only",
@@ -84,25 +87,22 @@
     "false_negative_rate": 0.049048122686409304
   },
   "model_size_bytes": 9546342,
+  "fusion_artifact_bytes": 875761,
+  "encoder_checkpoint_directory_bytes": 8670581,
   "single_url_latency_ms": {
-    "median": 13.259749975986779,
-    "p95": 22.042110003530976
+    "median": 16.450899973278865,
+    "p95": 28.162129982956674
   },
   "batch_inference_seconds": {
-    "cached_transformer_test_embedding": 324.09856029995717,
-    "test_feature_transform": 80.92223070003092,
-    "classifier_score": 0.09213560004718602,
-    "total": 405.1129266000353
+    "cached_transformer_test_embedding": 0.9265638999640942,
+    "test_feature_transform": 488.13342270004796,
+    "classifier_score": 0.10269390000030398,
+    "total": 489.16268050001236
   },
   "source_sha256": "b1a7c26b354632c80817e10af154c4e5007f9480fb43a8ac2730491500fa2780",
   "split_manifest_sha256": "934f5af18af2334a1ad9c21167cdd98b6dcf01bbc53090bccaa08819d68c8108",
   "train_row_ids_sha256": "bdc60a5ba632cbee3c9e5bab823136955c8c7d86fd7ea5fb45a494147fd257e8",
   "test_row_ids_sha256": "fd62e83f4266edc40d1e4959af629b0cfce4f5619ae80d85e975d8fa77e4679b",
-  "peak_working_set_bytes": 2341675008,
-  "prediction_sha256": "b43237b35c4214368fedd9aa5bef60c4b98e848743958495486c4b06c093ec02",
-  "encoder_checkpoint": "CrabInHoney/urlbert-tiny-v6",
-  "checkpoint_revision": "020744435b3be870dabb2bba0b41237bea69b84b",
-  "encoder_frozen": true,
-  "fusion_artifact_bytes": 875761,
-  "encoder_checkpoint_directory_bytes": 8670581
+  "peak_working_set_bytes": 2591473664,
+  "prediction_sha256": "b43237b35c4214368fedd9aa5bef60c4b98e848743958495486c4b06c093ec02"
 }

@@ -25,7 +25,7 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (event) => {
     });
     if (!response.ok) return;
     const result = await response.json();
-    if (actionForPrediction(result) !== "warn") return;
+    if (actionForPrediction(result, event.url) !== "warn") return;
     const pending = { url: event.url, expires_at: Date.now() + 120000, result };
     await chrome.storage.session.set({ [pendingKey(event.tabId)]: pending });
     await chrome.tabs.update(event.tabId, { url: makeWarningUrl(chrome.runtime.getURL("/"), result) });

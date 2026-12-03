@@ -2,7 +2,12 @@ import csv
 from pathlib import Path
 import numpy as np
 from src.baseline_models import verify_prepared_split
-from backend.app.services.inference import ModelService
+from backend.app.services.inference import ModelService, normalize_model_url
+
+def test_model_url_normalization_matches_training_format():
+    assert normalize_model_url("https://web.whatsapp.com/") == "web.whatsapp.com"
+    assert normalize_model_url("http://example.test/path/") == "example.test/path"
+    assert normalize_model_url("https://example.test/path?q=1") == "example.test/path?q=1"
 
 def test_loaded_phase5_model_matches_saved_test_prediction():
     model=ModelService.load_default()
